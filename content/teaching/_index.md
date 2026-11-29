@@ -45,18 +45,18 @@ share: false
 ◦ Teaching Assistant **{{< colourbold >}}'Political Science'{{< /colourbold >}}** (9 ECTS, BA, University of Milan)
 
 #### A.Y. 2023/24
-◦ Instructor 'Concepts and Methods in IR' (20h, 3 ECTS, MA, University of Milan)  
-◦ Teaching Assistant 'Political Science' (9 ECTS, BA, University of Milan)
+◦ Instructor **{{< colourbold >}}'Concepts and Methods in IR'{{< /colourbold >}}** (20h, 3 ECTS, MA, University of Milan)  
+◦ Teaching Assistant **{{< colourbold >}}'Political Science'{{< /colourbold >}}** (9 ECTS, BA, University of Milan)
 
 #### A.Y. 2022/23
-◦ Instructor 'Research Methods in IR' (20h, 3 ECTS, MA, University of Milan)  
-◦ Teaching Assistant 'Political Science' (9 ECTS, BA, University of Milan)
+◦ Instructor **{{< colourbold >}}'Research Methods in IR'{{< /colourbold >}}** (20h, 3 ECTS, MA, University of Milan)  
+◦ Teaching Assistant **{{< colourbold >}}'Political Science'{{< /colourbold >}}** (9 ECTS, BA, University of Milan)
 
 #### A.Y. 2021/22
-◦ Instructor 'Authoritarian Regimes Today' (20h, 3 ECTS, BA/MA, University of Milan)  
-◦ Instructor 'Research Methods in International Relations' (20h, 3 ECTS, MA, University of Milan)  
-◦ Guest lecturer for the course Politics of Conflict (2 classes, 6 ECTS, BA/MA, Bocconi University, instructor: M. Casiraghi)  
-◦ ​Teaching Assistant 'Political Science' (9 ECTS, BA, University of Milan)
+◦ Instructor **{{< colourbold >}}'Authoritarian Regimes Today'{{< /colourbold >}}** (20h, 3 ECTS, BA/MA, University of Milan)  
+◦ Instructor **{{< colourbold >}}'Research Methods in International Relations'{{< /colourbold >}}** (20h, 3 ECTS, MA, University of Milan)  
+◦ Guest lecturer for the course **{{< colourbold >}}Politics of Conflict{{< /colourbold >}}** (2 classes, 6 ECTS, BA/MA, Bocconi University, instructor: M. Casiraghi)  
+◦ ​Teaching Assistant **{{< colourbold >}}'Political Science'{{< /colourbold >}}** (9 ECTS, BA, University of Milan)
 
 ### Academic service
 #### Conferences and invited talks
