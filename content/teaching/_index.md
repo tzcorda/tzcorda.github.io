@@ -55,7 +55,7 @@ share: false
 #### A.Y. 2021/22
 ◦ Instructor **{{< colourbold >}}'Authoritarian Regimes Today'{{< /colourbold >}}** (20h, 3 ECTS, BA/MA, University of Milan)  
 ◦ Instructor **{{< colourbold >}}'Research Methods in International Relations'{{< /colourbold >}}** (20h, 3 ECTS, MA, University of Milan)  
-◦ Guest lecturer for the course **{{< colourbold >}}Politics of Conflict{{< /colourbold >}}** (2 classes, 6 ECTS, BA/MA, Bocconi University, instructor: M. Casiraghi)  
+◦ Guest lecturer for the course **{{< colourbold >}}Politics of Conflict{{< /colourbold >}}** (2 classes, 6 ECTS, BA/MA, Bocconi University)  
 ◦ ​Teaching Assistant **{{< colourbold >}}'Political Science'{{< /colourbold >}}** (9 ECTS, BA, University of Milan)
 
 ### Academic service
