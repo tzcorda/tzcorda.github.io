@@ -39,15 +39,20 @@
   margin-top: 6px;
   text-align: right;
   font: 400 10.5px/1.4 'Libre Franklin', sans-serif;
-  color: var(--net-muted);
+  color: #B8BDC4;             /* light grey on the light theme */
+}
+
+.dark .constellation-mini .net-credit {
+  color: #5B6170;             /* dim grey on the dark theme */
 }
 
 /* the site's own CSS forces links to 13px, hence the !important */
 .constellation-mini .net-credit a {
-  color: inherit;
+  color: inherit !important;
   font-size: inherit !important;
   font-weight: inherit;
   text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 /* ---------- filter buttons ---------- */
