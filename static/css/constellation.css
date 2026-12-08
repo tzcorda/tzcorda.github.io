@@ -68,7 +68,7 @@
 .constellation-mini .chip {
   border: 1px solid var(--net-chip-border);
   background: var(--net-surface);
-  border-radius: 999px;
+  border-radius: 6px;
   padding: 4px 10px;
   font: 500 11.5px/1.4 'Libre Franklin', sans-serif;
   cursor: pointer;
@@ -192,7 +192,7 @@
 
 .constellation-mini .panel .pf span {
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: 6px;
   padding: 1px 7px;
   font: 500 10px/1.4 'Libre Franklin', sans-serif;
 }
