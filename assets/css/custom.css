@@ -469,3 +469,12 @@ main > h1 {
   font-size: 38px !important;  /* page titles only; other headings stay at 30px */
   line-height: 1.2;
 }
+
+/* site name in the top bar: coral melting into orange, like the title highlight */
+.navbar .navbar-brand {
+  background: linear-gradient(90deg, #FF736C 30%, #FF9A3C 99%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
