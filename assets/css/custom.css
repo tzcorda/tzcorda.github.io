@@ -471,6 +471,7 @@ main > h1 {
 }
 
 /* site name in the top bar: coral melting into orange, like the title highlight */
+/*
 .navbar .navbar-brand {
   background: linear-gradient(90deg, #E93F5C 50%, #FD7546 90%);
   -webkit-background-clip: text;
@@ -478,3 +479,4 @@ main > h1 {
   -webkit-text-fill-color: transparent;
   color: transparent !important;
 }
+*/
