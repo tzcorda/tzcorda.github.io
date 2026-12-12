@@ -425,6 +425,51 @@ element.style {
 }
 
 
+/* ---------- Hand-drawn marker highlight behind page titles ----------
+   A coral highlighter stroke (colours of the Home background image) behind
+   the title of every page except Home. It starts about one letter before the
+   title and ends about one letter after it, with frayed edges like a real
+   highlighter; the coral melts into orange towards the end. To adjust:
+   - thickness: change "top" (smaller = thicker) and "bottom" (more negative = lower edge further down)
+   - length: change the two 0.6em values in "left" and "right"
+   - strength: change the opacity number inside the image (0.5 in light, 0.4 in dark) */
+main > h1 {
+  display: inline-block;
+  position: relative;
+  z-index: 0;
+}
+
+main > h1::before {
+  content: "";
+  position: absolute;
+  left: -0.6em;
+  right: -0.6em;
+  top: -14%;
+  bottom: -27%;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 80%22 preserveAspectRatio=%22none%22%3E %3Cdefs%3E %3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-20%25%22 width=%22110%25%22 height=%22140%25%22%3E %3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.012 0.25%22 numOctaves=%223%22 seed=%223%22 result=%22n%22/%3E %3CfeDisplacementMap in=%22SourceGraphic%22 in2=%22n%22 scale=%2216%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E %3C/filter%3E %3ClinearGradient id=%22lg%22 x1=%220%22 x2=%221%22 y1=%220%22 y2=%220%22%3E %3Cstop offset=%220.6%22 stop-color=%22%23FF9A3C%22 stop-opacity=%220%22/%3E%3Cstop offset=%220.97%22 stop-color=%22%23FF9A3C%22 stop-opacity=%220.7%22/%3E %3C/linearGradient%3E %3ClinearGradient id=%22lime%22 x1=%220%22 x2=%221%22 y1=%220%22 y2=%220%22%3E %3Cstop offset=%220.02%22 stop-color=%22%23DAEA56%22 stop-opacity=%220.75%22/%3E%3Cstop offset=%220.22%22 stop-color=%22%23DAEA56%22 stop-opacity=%220%22/%3E %3C/linearGradient%3E %3Cfilter id=%22mx%22 x=%22-10%25%22 y=%22-20%25%22 width=%22120%25%22 height=%22140%25%22%3E %3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.02 0.05%22 numOctaves=%223%22 seed=%228%22 result=%22n%22/%3E %3CfeDisplacementMap in=%22SourceGraphic%22 in2=%22n%22 scale=%2260%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E %3CfeGaussianBlur stdDeviation=%222%22/%3E %3C/filter%3E %3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22 y1=%220%22 y2=%220%22%3E %3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%220.55%22/%3E%3Cstop offset=%22.06%22 stop-color=%22%23fff%22/%3E %3Cstop offset=%22.94%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220.6%22/%3E %3C/linearGradient%3E %3Cmask id=%22band%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22400%22 height=%2280%22%3E %3Cg filter=%22url%28%23r%29%22 fill=%22url%28%23g%29%22%3E%3Cpath d=%22M10 18 C 80 10, 200 16, 300 10 S 380 8, 392 12 L 390 56 C 340 62, 260 66, 180 64 S 60 70, 14 70 C 6 62, 4 30, 10 18 Z%22/%3E%3Cpath d=%22M2 26 L 16 24 L 15 34 L 3 35 Z M 2 48 L 14 46 L 15 58 L 4 60 Z M 386 20 L 398 22 L 397 32 L 387 31 Z M 388 42 L 398 44 L 396 54 L 386 52 Z%22/%3E%3C/g%3E %3C/mask%3E %3C/defs%3E %3Cg mask=%22url%28%23band%29%22 opacity=%220.5%22%3E %3Crect width=%22400%22 height=%2280%22 fill=%22%23FF736C%22/%3E %3Crect x=%22-20%22 width=%22440%22 height=%2280%22 fill=%22url%28%23lg%29%22 filter=%22url%28%23mx%29%22/%3E%3Crect x=%22-20%22 width=%22440%22 height=%2280%22 fill=%22url%28%23lime%29%22 filter=%22url%28%23mx%29%22/%3E %3C/g%3E %3C/svg%3E") no-repeat center / 100% 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* light theme: white title on the solid coral band */
+html:not(.dark) main > h1 {
+  color: #ffffff;
+}
+
+/* dark theme: a brighter coral, so it does not turn brick red */
+.dark main > h1::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 80%22 preserveAspectRatio=%22none%22%3E %3Cdefs%3E %3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-20%25%22 width=%22110%25%22 height=%22140%25%22%3E %3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.012 0.25%22 numOctaves=%223%22 seed=%223%22 result=%22n%22/%3E %3CfeDisplacementMap in=%22SourceGraphic%22 in2=%22n%22 scale=%2216%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E %3C/filter%3E %3ClinearGradient id=%22lg%22 x1=%220%22 x2=%221%22 y1=%220%22 y2=%220%22%3E %3Cstop offset=%220.6%22 stop-color=%22%23FFA552%22 stop-opacity=%220%22/%3E%3Cstop offset=%220.97%22 stop-color=%22%23FFA552%22 stop-opacity=%220.7%22/%3E %3C/linearGradient%3E %3ClinearGradient id=%22lime%22 x1=%220%22 x2=%221%22 y1=%220%22 y2=%220%22%3E %3Cstop offset=%220.02%22 stop-color=%22%23DAEA56%22 stop-opacity=%220.75%22/%3E%3Cstop offset=%220.22%22 stop-color=%22%23DAEA56%22 stop-opacity=%220%22/%3E %3C/linearGradient%3E %3Cfilter id=%22mx%22 x=%22-10%25%22 y=%22-20%25%22 width=%22120%25%22 height=%22140%25%22%3E %3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.02 0.05%22 numOctaves=%223%22 seed=%228%22 result=%22n%22/%3E %3CfeDisplacementMap in=%22SourceGraphic%22 in2=%22n%22 scale=%2260%22 xChannelSelector=%22R%22 yChannelSelector=%22G%22/%3E %3CfeGaussianBlur stdDeviation=%222%22/%3E %3C/filter%3E %3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22 y1=%220%22 y2=%220%22%3E %3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%220.55%22/%3E%3Cstop offset=%22.06%22 stop-color=%22%23fff%22/%3E %3Cstop offset=%22.94%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220.6%22/%3E %3C/linearGradient%3E %3Cmask id=%22band%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22400%22 height=%2280%22%3E %3Cg filter=%22url%28%23r%29%22 fill=%22url%28%23g%29%22%3E%3Cpath d=%22M10 18 C 80 10, 200 16, 300 10 S 380 8, 392 12 L 390 56 C 340 62, 260 66, 180 64 S 60 70, 14 70 C 6 62, 4 30, 10 18 Z%22/%3E%3Cpath d=%22M2 26 L 16 24 L 15 34 L 3 35 Z M 2 48 L 14 46 L 15 58 L 4 60 Z M 386 20 L 398 22 L 397 32 L 387 31 Z M 388 42 L 398 44 L 396 54 L 386 52 Z%22/%3E%3C/g%3E %3C/mask%3E %3C/defs%3E %3Cg mask=%22url%28%23band%29%22 opacity=%220.4%22%3E %3Crect width=%22400%22 height=%2280%22 fill=%22%23FF8A82%22/%3E %3Crect x=%22-20%22 width=%22440%22 height=%2280%22 fill=%22url%28%23lg%29%22 filter=%22url%28%23mx%29%22/%3E%3Crect x=%22-20%22 width=%22440%22 height=%2280%22 fill=%22url%28%23lime%29%22 filter=%22url%28%23mx%29%22/%3E %3C/g%3E %3C/svg%3E");
+}
+
+/* titles centred on the page and slightly bigger */
+main > h1 {
+  display: table;              /* keeps the highlight as wide as the title, and lets it be centred */
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 38px !important;  /* page titles only; other headings stay at 30px */
+  line-height: 1.2;
+}
+
 /* ---------- One highlight colour per page ----------
    Research coral, Teaching orange, Data lime; About and every other page keep
    the mixed band above. A page is recognised by its menu link being the
