@@ -28,11 +28,13 @@ marketing:
     baidu: ''
 
 # Site header (add block my-navbar to customize)
+# fixed_to_top=the bar stays at the top of the screen as you scroll, and it shows in front of the page content
 header:
   navbar:
     block: my-navbar
     enable: true
     align: l
+    fixed_to_top: true 
     show_logo: true
     logo:
       text: T Corda
