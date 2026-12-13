@@ -461,7 +461,7 @@ body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/tea
 
 /* upper band: a little to the right */
 body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::before {
-  left: -0.05em;
+  left: -0.3em;
   right: -0.55em;
   top: -6%;
   bottom: 46%;
@@ -471,7 +471,7 @@ body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/tea
 /* lower band: a little to the left; where the two overlap the colour comes out darker */
 body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::after {
   left: -0.55em;
-  right: -0.05em;
+  right: -0.3em;
   top: 42%;
   bottom: -12%;
   transform: rotate(-1.5deg);
