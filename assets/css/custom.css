@@ -425,14 +425,15 @@ element.style {
 }
 
 
-/* ---------- Highlighter stroke behind the lower half of page titles ----------
-   A straight, slightly tilted highlighter band with softly rounded corners, behind the lower half of the
+/* ---------- Two highlighter strokes behind page titles ----------
+   Two straight, slightly tilted highlighter bands with softly rounded corners, one behind the upper
+   and one behind the lower half of the
    titles of the four menu pages (About, Research, Teaching, Data), in the colours of the Home image. About and
    other pages shade from lime to coral to orange; Research is coral, Teaching
    orange, Data lime (see the end of this block). To adjust:
-   - height: "top" (bigger = covers less of the letters) and "bottom"
-   - length: the two 0.3em values in "left" and "right"
-   - tilt: the angle in "transform"
+   - position of each band: "top"/"bottom" (height) and "left"/"right" (offset) in ::before (upper) and ::after (lower)
+   - overlap: the gap between the upper band's 46% and the lower band's 42%
+   - tilt: the angles in "transform"
    - strength: the last number in each rgb(... / 0.5) colour (0.5 light, 0.4 dark) */
 
 /* only the four menu pages get the highlight; subpages (e.g. /data/italy/, blog posts)
@@ -448,33 +449,38 @@ body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/tea
   --hl: linear-gradient(90deg, rgb(228 242 122 / 0.4) 0%, rgb(255 138 130 / 0.4) 28%, rgb(255 138 130 / 0.4) 68%, rgb(255 165 82 / 0.4) 100%);
 }
 
-body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::before {
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::before,
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::after {
   content: "";
   position: absolute;
-  left: -0.3em;
-  right: -0.3em;
-  top: 52%;                    /* band covers the lower half of the letters */
-  bottom: -10%;
   background: var(--hl);
   border-radius: 4px;          /* slightly rounded corners, like the research area tags */
-  transform: rotate(-1.2deg);  /* slight upward tilt */
   z-index: -1;                 /* behind the letters, so they stay fully white */
   pointer-events: none;
+}
+
+/* upper band: a little to the right */
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::before {
+  left: -0.05em;
+  right: -0.55em;
+  top: -6%;
+  bottom: 46%;
+  transform: rotate(-1deg);
+}
+
+/* lower band: a little to the left; where the two overlap the colour comes out darker */
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::after {
+  left: -0.55em;
+  right: -0.05em;
+  top: 42%;
+  bottom: -12%;
+  transform: rotate(-1.5deg);
 }
 
 /* light theme: white title */
 html:not(.dark) body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
   color: #ffffff;
 }
-
-/* thin outline around the letters, in a deeper shade of the highlight colour
-   (drawn behind the white fill, so the letters keep their shape) */
-body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
-  --ol: #e5534c;
-  -webkit-text-stroke: 2px var(--ol);
-  paint-order: stroke fill;
-}
-.dark body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 { --ol: #c9463f; }
 
 /* titles centred on the page and slightly bigger */
 body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
@@ -486,12 +492,12 @@ body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/tea
 }
 
 /* one colour per page; a page is recognised by its menu link being the active one */
-body:has(a.nav-link.active[href="/research/"]) main > h1 { --hl: rgb(255 115 108 / 0.5); --ol: #e5534c; }
-body:has(a.nav-link.active[href="/teaching/"]) main > h1 { --hl: rgb(255 154 60 / 0.5); --ol: #e27a1f; }
-body:has(a.nav-link.active[href="/data/"]) main > h1 { --hl: rgb(218 234 86 / 0.5); --ol: #a3b525; }
-.dark body:has(a.nav-link.active[href="/research/"]) main > h1 { --hl: rgb(255 138 130 / 0.4); --ol: #c9463f; }
-.dark body:has(a.nav-link.active[href="/teaching/"]) main > h1 { --hl: rgb(255 165 82 / 0.4); --ol: #c4691a; }
-.dark body:has(a.nav-link.active[href="/data/"]) main > h1 { --hl: rgb(228 242 122 / 0.4); --ol: #8a9a1e; }
+body:has(a.nav-link.active[href="/research/"]) main > h1 { --hl: rgb(255 115 108 / 0.5); }
+body:has(a.nav-link.active[href="/teaching/"]) main > h1 { --hl: rgb(255 154 60 / 0.5); }
+body:has(a.nav-link.active[href="/data/"]) main > h1 { --hl: rgb(218 234 86 / 0.5); }
+.dark body:has(a.nav-link.active[href="/research/"]) main > h1 { --hl: rgb(255 138 130 / 0.4); }
+.dark body:has(a.nav-link.active[href="/teaching/"]) main > h1 { --hl: rgb(255 165 82 / 0.4); }
+.dark body:has(a.nav-link.active[href="/data/"]) main > h1 { --hl: rgb(228 242 122 / 0.4); }
 
 /* site name in the top bar: coral melting into orange, like the title highlight */
 /*
