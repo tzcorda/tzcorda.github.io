@@ -427,7 +427,7 @@ element.style {
 
 /* ---------- Scribbled highlight behind page titles ----------
    An angular felt-tip scribble (broad slanted strokes going back and forth, softly rounded corners) behind the
-   title of every page except Home, in the colours of the Home image. About and
+   titles of the four menu pages (About, Research, Teaching, Data), in the colours of the Home image. About and
    other pages shade from lime to coral to orange; Research is coral, Teaching
    orange, Data lime (see the end of this block). To adjust:
    - thickness: "top" (smaller = thicker) and "bottom" (more negative = lower)
@@ -435,18 +435,21 @@ element.style {
    - strength: the last number in each rgb(... / 0.5) colour (0.5 light, 0.4 dark)
    - shape of the strokes: the first image in "mask" (one repeating group of strokes)
      and the second (the slanted ends) */
-main > h1 {
+
+/* only the four menu pages get the highlight; subpages (e.g. /data/italy/, blog posts)
+   keep the theme's normal title, like the Blog page */
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
   display: inline-block;
   position: relative;
   z-index: 0;
   --hl: linear-gradient(90deg, rgb(218 234 86 / 0.5) 0%, rgb(255 115 108 / 0.5) 28%, rgb(255 115 108 / 0.5) 68%, rgb(255 154 60 / 0.5) 100%);
 }
 
-.dark main > h1 {
+.dark body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
   --hl: linear-gradient(90deg, rgb(228 242 122 / 0.4) 0%, rgb(255 138 130 / 0.4) 28%, rgb(255 138 130 / 0.4) 68%, rgb(255 165 82 / 0.4) 100%);
 }
 
-main > h1::before {
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::before {
   content: "";
   position: absolute;
   left: -0.6em;
@@ -463,12 +466,12 @@ main > h1::before {
 }
 
 /* light theme: white title */
-html:not(.dark) main > h1 {
+html:not(.dark) body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
   color: #ffffff;
 }
 
 /* titles centred on the page and slightly bigger */
-main > h1 {
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
   display: table;              /* keeps the highlight as wide as the title, and lets it be centred */
   margin-left: auto;
   margin-right: auto;
