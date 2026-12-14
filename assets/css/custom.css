@@ -425,3 +425,87 @@ element.style {
 }
 
 
+/* ---------- Two highlighter strokes behind page titles ----------
+   Two straight, slightly tilted highlighter bands with softly rounded corners, one behind the upper
+   and one behind the lower half of the
+   titles of the four menu pages (About, Research, Teaching, Data), in the colours of the Home image. About and
+   other pages shade from lime to coral to orange; Research is coral, Teaching
+   orange, Data lime (see the end of this block). To adjust:
+   - position of each band: "top"/"bottom" (height) and "left"/"right" (offset) in ::before (upper) and ::after (lower)
+   - overlap: the gap between the upper band's 46% and the lower band's 42%
+   - tilt: the angles in "transform"
+   - strength: the last number in each rgb(... / 0.5) colour (0.5 light, 0.4 dark) */
+
+/* only the four menu pages get the highlight; subpages (e.g. /data/italy/, blog posts)
+   keep the theme's normal title, like the Blog page */
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
+  display: inline-block;
+  position: relative;
+  z-index: 0;
+  --hl: linear-gradient(90deg, rgb(218 234 86 / 0.5) 0%, rgb(255 115 108 / 0.5) 28%, rgb(255 115 108 / 0.5) 68%, rgb(255 154 60 / 0.5) 100%);
+}
+
+.dark body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
+  --hl: linear-gradient(90deg, rgb(228 242 122 / 0.4) 0%, rgb(255 138 130 / 0.4) 28%, rgb(255 138 130 / 0.4) 68%, rgb(255 165 82 / 0.4) 100%);
+}
+
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::before,
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::after {
+  content: "";
+  position: absolute;
+  background: var(--hl);
+  border-radius: 4px;          /* slightly rounded corners, like the research area tags */
+  z-index: -1;                 /* behind the letters, so they stay fully white */
+  pointer-events: none;
+}
+
+/* upper band: a little to the right */
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::before {
+  left: -0.3em;
+  right: -0.55em;
+  top: -6%;
+  bottom: 46%;
+  transform: rotate(-1deg);
+}
+
+/* lower band: a little to the left; where the two overlap the colour comes out darker */
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1::after {
+  left: -0.55em;
+  right: -0.3em;
+  top: 42%;
+  bottom: -12%;
+  transform: rotate(-1.5deg);
+}
+
+/* light theme: white title */
+html:not(.dark) body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
+  color: #ffffff;
+}
+
+/* titles centred on the page and slightly bigger */
+body:has(a.nav-link.active:is([href="/about/"], [href="/research/"], [href="/teaching/"], [href="/data/"])) main > h1 {
+  display: table;              /* keeps the highlight as wide as the title, and lets it be centred */
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 38px !important;  /* page titles only; other headings stay at 30px */
+  line-height: 1.2;
+}
+
+/* one colour per page; a page is recognised by its menu link being the active one */
+body:has(a.nav-link.active[href="/research/"]) main > h1 { --hl: rgb(255 115 108 / 0.5); }
+body:has(a.nav-link.active[href="/teaching/"]) main > h1 { --hl: rgb(255 154 60 / 0.5); }
+body:has(a.nav-link.active[href="/data/"]) main > h1 { --hl: rgb(218 234 86 / 0.5); }
+.dark body:has(a.nav-link.active[href="/research/"]) main > h1 { --hl: rgb(255 138 130 / 0.4); }
+.dark body:has(a.nav-link.active[href="/teaching/"]) main > h1 { --hl: rgb(255 165 82 / 0.4); }
+.dark body:has(a.nav-link.active[href="/data/"]) main > h1 { --hl: rgb(228 242 122 / 0.4); }
+
+/* site name in the top bar: coral melting into orange, like the title highlight */
+/*
+.navbar .navbar-brand {
+  background: linear-gradient(90deg, #E93F5C 50%, #FD7546 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+*/
